@@ -19,24 +19,29 @@ Predictions and associated telemetry are stored in PostgreSQL for historical ret
 
 ## 2. System Architecture
 
-The application follows this workflow:
+The following diagram illustrates the application's telemetry processing,
+anomaly detection and database persistence workflow.
 
-1. Generator telemetry is submitted to the API.
-2. FastAPI validates the incoming data.
-3. The trained Isolation Forest model evaluates the telemetry.
-4. The API generates a prediction and anomaly score.
-5. The prediction and telemetry are stored in PostgreSQL.
-6. Users can retrieve historical readings and device-level statistics through REST endpoints.
+```mermaid
+flowchart TD
+    A["Generator Telemetry / API Client"] --> B["FastAPI REST API"]
+    B --> C["Pydantic Input Validation"]
+    C --> D["Feature Preparation"]
+    D --> E["Isolation Forest Model"]
+    E --> F["Prediction and Anomaly Score"]
+    F --> G["SQLAlchemy ORM"]
+    G --> H[("PostgreSQL Database")]
+    F --> I["API Response"]
+    H --> J["History and Statistics Endpoints"]
+    J --> I
 
-**Architecture components:**
-
-- FastAPI: REST API and request validation.
-- Isolation Forest: Unsupervised anomaly detection.
-- PostgreSQL: Telemetry and prediction storage.
-- SQLAlchemy: Database interaction.
-- Docker: Containerization.
-- Uvicorn: ASGI application server.
-- Pytest: Automated testing.
+    subgraph Docker["Docker Environment"]
+        B
+        E
+        G
+        H
+    end
+```
 
 ## 3. Technologies Used
 
