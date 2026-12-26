@@ -59,7 +59,21 @@ flowchart TD
 | Containerization | Docker, Docker Compose |
 | Testing | Pytest, HTTPX |
 
-## 4. Machine Learning Model
+## 4. API Demonstration
+
+### API Documentation
+
+![API Documentation](screenshots/api-documentation.png)
+
+### Anomaly Detection Prediction
+
+![Prediction Response](screenshots/prediction-response.png)
+
+### PostgreSQL Database Persistence
+
+![Database Records](screenshots/database-records.png)
+
+## 5. Machine Learning Model
 
 ### Algorithm
 
@@ -106,7 +120,7 @@ Therefore, an anomaly prediction represents an unusual operating pattern, not a 
 
 Further validation using verified fault events and expert assessment is required before operational fault-detection claims can be made.
 
-## 5. API Endpoints
+## 6. API Endpoints
 
 The application exposes the following REST endpoints:
 
@@ -189,7 +203,7 @@ Returns device-level summaries, including:
 - Normal records
 - Anomaly records
 
-## 6. Database Design
+## 7. Database Design
 
 PostgreSQL stores generator telemetry and corresponding machine learning predictions.
 
@@ -209,10 +223,15 @@ It stores:
 
 SQLAlchemy is used to interact with the database.
 
-## 7. Project Structure
+## 8. Project Structure
 
 ```text
 generator_anomaly_detection/
+│
+├── screenshots/
+│   ├── api-documentation.png
+│   ├── database-records.png
+│   └── prediction-response.png
 │
 ├── app.py
 ├── database.py
@@ -224,6 +243,7 @@ generator_anomaly_detection/
 ├── Dockerfile
 ├── docker-compose.yml
 ├── .dockerignore
+├── .gitignore
 │
 ├── requirements.txt
 ├── requirements-dev.txt
@@ -233,15 +253,12 @@ generator_anomaly_detection/
 ├── create_tables.py
 ├── create_test_tables.py
 │
-├── .env
-├── README.md
-│
-└── venv/
+└── README.md
 ```
 
 Note: The virtual environment and `.env` file should not be committed to GitHub.
 
-## 8. Installation and Setup
+## 9. Installation and Setup
 
 ### Prerequisites
 
@@ -252,8 +269,8 @@ Note: The virtual environment and `.env` file should not be committed to GitHub.
 ### Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd generator_anomaly_detection
+git clone https://github.com/mokaumi/generator-anomaly-detection-api.git
+cd generator-anomaly-detection-api
 ```
 
 ### Create a virtual environment
@@ -305,7 +322,7 @@ Open the API documentation:
 
 `http://localhost:8000/docs`
 
-## 9. Testing
+## 10. Testing
 
 Automated tests were implemented using Pytest.
 
@@ -332,7 +349,7 @@ The tests cover:
 
 The application was also manually tested through Swagger UI, including successful prediction storage and retrieval from PostgreSQL.
 
-## 10. Future Improvements
+## 11. Future Improvements
 
 Potential improvements include:
 
@@ -345,7 +362,7 @@ Potential improvements include:
 - Automated API and database health checks.
 - Dashboard visualization of generator operating patterns.
 
-## 11. Project Objective
+## 12. Project Objective
 
 This project demonstrates practical integration of machine learning into an IoT backend application.
 
