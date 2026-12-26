@@ -19,28 +19,9 @@ Predictions and associated telemetry are stored in PostgreSQL for historical ret
 
 ## 2. System Architecture
 
-The following diagram illustrates the application's telemetry processing,
-anomaly detection and database persistence workflow.
+The following diagram illustrates the application's telemetry processing, anomaly detection and database persistence workflow.
 
-```mermaid
-flowchart TD
-    A["Generator Telemetry / API Client"] --> B["FastAPI REST API"]
-    B --> C["Pydantic Input Validation"]
-    C --> D["Feature Preparation"]
-    D --> E["Isolation Forest Model"]
-    E --> F["Prediction and Anomaly Score"]
-    F --> G["SQLAlchemy ORM"]
-    G --> H[("PostgreSQL Database")]
-    F --> I["API Response"]
-    H --> J["History and Statistics Endpoints"]
-    J --> I
-
-    subgraph Docker["Docker Environment"]
-        B
-        E
-        G
-        H
-    end
+![System Architecture](screenshots/architecture.png)
 
 ## 3. Technologies Used
 
