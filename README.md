@@ -17,13 +17,25 @@ The application uses an Isolation Forest model to classify incoming generator te
 
 Predictions and associated telemetry are stored in PostgreSQL for historical retrieval and analysis.
 
-## 2. System Architecture
+## 2. Live Deployment
+
+The Generator Anomaly Detection API is publicly deployed on Render and uses Neon PostgreSQL for cloud database persistence.
+
+- **Live API:** <https://generator-anomaly-detection-api.onrender.com/>
+- **Interactive API Documentation:** <https://generator-anomaly-detection-api.onrender.com/docs>
+- **API Health Check:** <https://generator-anomaly-detection-api.onrender.com/health>
+
+The deployed application supports generator telemetry prediction, historical record retrieval, device-level summaries and anomaly statistics.
+
+**Deployment stack:** Render, Neon PostgreSQL, FastAPI and Docker.
+
+## 3. System Architecture
 
 The following diagram illustrates the application's telemetry processing, anomaly detection and database persistence workflow.
 
 ![System Architecture](screenshots/architecture.png)
 
-## 3. Technologies Used
+## 4. Technologies Used
 
 | Category | Technology |
 | --- | --- |
@@ -39,7 +51,7 @@ The following diagram illustrates the application's telemetry processing, anomal
 | Containerization | Docker, Docker Compose |
 | Testing | Pytest, HTTPX |
 
-## 4. API Demonstration
+## 5. API Demonstration
 
 ### API Documentation
 
@@ -53,7 +65,7 @@ The following diagram illustrates the application's telemetry processing, anomal
 
 ![Database Records](screenshots/database-records.png)
 
-## 5. Machine Learning Model
+## 6. Machine Learning Model
 
 ### Algorithm
 
@@ -100,7 +112,7 @@ Therefore, an anomaly prediction represents an unusual operating pattern, not a 
 
 Further validation using verified fault events and expert assessment is required before operational fault-detection claims can be made.
 
-## 6. API Endpoints
+## 7. API Endpoints
 
 The application exposes the following REST endpoints:
 
@@ -183,7 +195,7 @@ Returns device-level summaries, including:
 - Normal records
 - Anomaly records
 
-## 7. Database Design
+## 8. Database Design
 
 PostgreSQL stores generator telemetry and corresponding machine learning predictions.
 
@@ -203,13 +215,12 @@ It stores:
 
 SQLAlchemy is used to interact with the database.
 
-## 8. Project Structure
+## 9. Project Structure
 
 ```text
-generator_anomaly_detection/
-│
 ├── screenshots/
 │   ├── api-documentation.png
+│   ├── architecture.png
 │   ├── database-records.png
 │   └── prediction-response.png
 │
@@ -238,7 +249,7 @@ generator_anomaly_detection/
 
 Note: The virtual environment and `.env` file should not be committed to GitHub.
 
-## 9. Installation and Setup
+## 10. Installation and Setup
 
 ### Prerequisites
 
@@ -302,7 +313,7 @@ Open the API documentation:
 
 `http://localhost:8000/docs`
 
-## 10. Testing
+## 11. Testing
 
 Automated tests were implemented using Pytest.
 
@@ -329,7 +340,7 @@ The tests cover:
 
 The application was also manually tested through Swagger UI, including successful prediction storage and retrieval from PostgreSQL.
 
-## 11. Future Improvements
+## 12. Future Improvements
 
 Potential improvements include:
 
@@ -342,13 +353,13 @@ Potential improvements include:
 - Automated API and database health checks.
 - Dashboard visualization of generator operating patterns.
 
-## 12. Project Objective
+## 13. Project Objective
 
 This project demonstrates practical integration of machine learning into an IoT backend application.
 
 It combines telemetry processing, anomaly detection, API development, database persistence, containerization and automated testing in one deployable application.
 
-**Author:** [Your Name]
+**Author:** [Modu Kaumi]
 
 **Project:** Generator Anomaly Detection API
 
