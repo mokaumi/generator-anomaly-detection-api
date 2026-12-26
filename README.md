@@ -41,7 +41,6 @@ flowchart TD
         G
         H
     end
-```
 
 ## 3. Technologies Used
 
